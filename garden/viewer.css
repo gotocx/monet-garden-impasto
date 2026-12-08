@@ -1,0 +1,23 @@
+body.water-garden{background:#34443c;color:#fffae6;font-family:Georgia,"Songti SC","SimSun",serif}
+.water-garden #view canvas{outline:none;cursor:grab}.water-garden #view canvas:active{cursor:grabbing}
+.garden-caption,.garden-help,.garden-message{position:fixed;z-index:2;pointer-events:none;margin:0;text-shadow:0 1px 5px #20352e,0 1px 12px #293b31}.garden-caption{left:max(25px,4vw);top:max(22px,4vh);transition:opacity 1.6s}
+.garden-caption h1{margin:0;font-size:clamp(23px,3vw,47px);font-weight:400;letter-spacing:.21em}.garden-caption p{font-size:12px;letter-spacing:.18em;margin:7px 0 0}
+.garden-caption.quiet,.garden-help.quiet{opacity:0}.garden-help{bottom:25px;left:4vw;font-size:13px;letter-spacing:.07em;transition:opacity 1s}.garden-message{left:4vw;bottom:54px;font-size:15px;opacity:0;transition:opacity .45s}.garden-message.visible{opacity:1}
+#field-dock{position:fixed;z-index:4;right:0;top:50%;transform:translateY(-50%);width:25px;height:min(360px,75vh);display:flex;align-items:center;justify-content:flex-end}
+#field-menu-tab{background:#263d36b0;border:1px solid #dddebe72;color:#fff4da;border-radius:20px 0 0 20px;cursor:pointer;padding:11px 6px;font:24px/1 Georgia}
+.water-garden #tools{position:absolute;box-sizing:border-box;right:0;bottom:auto;top:50%;transform:translate(102%,-50%);opacity:0;transition:transform .25s,opacity .2s;padding:15px;display:grid;width:213px;gap:9px;max-height:85vh;overflow:auto;background:#253e36ed;border:1px solid #dcdebd66;border-radius:6px 0 0 6px;box-shadow:0 8px 26px #25382e3a}.water-garden #tools button,.water-garden #tools select,.reference-actions button{font:14px/1.4 Georgia,"SimSun",serif;background:#456053;color:#fff7dc;border:1px solid #cbd4b54a;border-radius:3px;padding:7px;cursor:pointer}
+.water-garden #tools button:hover,.reference-actions button:hover{background:#657c62}.garden-stops{display:grid;grid-template-columns:1fr 1fr;gap:5px}.water-garden #field-dock.is-open{width:213px}.water-garden #field-dock.is-open #tools{transform:translate(0,-50%);opacity:1}
+@media(max-width:650px){.garden-help{max-width:88vw;font-size:12px}.garden-caption h1{font-size:25px}}
+@media(prefers-reduced-motion:reduce){.garden-caption,.garden-help,.garden-message,.water-garden #tools{transition:none}}
+.garden-plan{display:block;width:100%;height:auto;cursor:crosshair;border:1px solid #d7dbb65c;box-sizing:border-box;border-radius:2px}
+
+#field-menu-tab,.water-garden #tools button,.reference-actions button{touch-action:manipulation}
+
+.painting-pager{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:13px;padding:3px 7px;border:1px solid #ddd3ad78;border-radius:4px;background:#293b31ed;color:#fff6d7;z-index:3;white-space:nowrap}.painting-pager button{font:14px/1.3 Georgia,"SimSun",serif;min-height:38px;padding:4px 9px;color:inherit;border:0;background:transparent;cursor:pointer;touch-action:manipulation}.painting-pager button:hover,.painting-pager button:focus-visible{background:#536653}.painting-pager span{font-size:12px}
+.garden-caption,.garden-help{display:none}.garden-message{bottom:64px}
+@media(max-width:480px){.painting-pager{gap:4px}.painting-pager button{font-size:13px;padding:4px 7px}}
+
+.water-garden #field-dock:not(.is-open) #tools{pointer-events:none}.water-garden #field-dock.is-open #field-menu-tab{position:absolute;right:100%}
+
+.garden-controls{font:12px/1.65 system-ui,sans-serif;color:#e6e2ca}.painting-pager:focus-within{outline:1px solid #edddb2} :fullscreen .painting-pager{opacity:0;transition:opacity .22s} :fullscreen .painting-pager:is(:hover,:focus-within){opacity:1}
+@media(pointer:coarse){:fullscreen .painting-pager{opacity:.76}}
